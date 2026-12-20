@@ -1,0 +1,15 @@
+@model Nop.Plugin.Payments.OkazPayTabs.ConfigurationModel
+@{ Layout = "_ConfigurePlugin"; }
+<form asp-controller="OkazPayTabsAdmin" asp-action="Configure" method="post">
+    <div class="card card-default"><div class="card-body">
+        <h3>MEPS / PayTabs Jordan — Sandbox</h3>
+        <div class="alert alert-info">Only enter credentials from a profile labelled <strong>Test</strong>. This plugin rejects non-test transaction references. No live payment is supported.</div>
+        @if (Model.Saved) { <div class="alert alert-success">Configuration saved. Enable the payment method in Configuration → Payment methods when ready.</div> }
+        @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert alert-danger">@Model.Error</div> }
+        <div class="form-group"><label for="ProfileId">Test Profile ID</label><input class="form-control" name="profileId" id="ProfileId" value="@Model.ProfileId" type="number" min="1" /></div>
+        <div class="form-group"><label for="ServerKey">Test Server Key</label><input type="password" class="form-control" name="serverKey" id="ServerKey" autocomplete="new-password" placeholder="@(Model.HasKey ? "Key stored securely; leave blank to retain" : "Enter test server key")" /></div>
+        <label><input type="checkbox" name="confirmedTestProfile" value="true" checked="@Model.ConfirmedTestProfile" /> I verified this is a PayTabs Test Profile, not a Live Profile.</label>
+        <p>Keys are protected using ASP.NET Core Data Protection. The method is hidden until a valid configuration is saved, the primary store currency is JOD, and the payment method is enabled.</p>
+        <button type="submit" class="btn btn-primary">Save sandbox settings</button>
+    </div></div>
+</form>

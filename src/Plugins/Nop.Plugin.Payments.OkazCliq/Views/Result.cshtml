@@ -1,0 +1,20 @@
+@inherits Nop.Web.Framework.Mvc.Razor.NopRazorPage<TModel>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, Nop.Web.Framework
+@model bool
+@{ Layout = "_ColumnsOne"; }
+<div class="page checkout-page" style="max-width:720px;margin:64px auto;padding:34px;border:1px solid #d7e0ea;border-radius:16px;background:#f8fafc;text-align:center">
+    <p style="color:#2f4e6f;font-weight:700">OKAZ &middot; CliQ SANDBOX</p>
+    @if (Model)
+    {
+        <h1>CliQ test payment accepted</h1>
+        <p>The JoPACC sandbox accepted the payment request. Your demonstration order is marked as paid. No real money was moved.</p>
+    }
+    else
+    {
+        <h1>Payment not confirmed</h1>
+        <p>The JoPACC sandbox did not confirm this payment, so the order stays unpaid. Refresh this page to check again.</p>
+    }
+    <a class="button-1" href="/">Return to OKAZ</a>
+    <a class="button-2" href="/order/history">My orders</a>
+</div>

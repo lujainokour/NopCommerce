@@ -1,0 +1,31 @@
+@model List<MenuModel>
+@{
+    // OKAZ: a short footer. Keep only the essential links.
+    var keep = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Information"] = new[] { "Shipping & returns", "Our story", "Contact us", "Privacy notice" },
+        ["My account"] = new[] { "My account", "Orders", "Shopping cart" }
+    };
+}
+<nav class="footer-navigation">
+    @foreach (var menu in Model.Where(m => keep.ContainsKey(m.Name)))
+    {
+        var items = menu.Items.Where(i => keep[menu.Name].Contains(i.Title, StringComparer.OrdinalIgnoreCase)).ToList();
+        if (!items.Any()) { continue; }
+        <div class="footer-menu @menu.CssClass" role="none">
+            <h2 id="footer-menu-@menu.Id" class="footer-menu__title footer-menu__toggle" aria-haspopup="menu" aria-expanded="false">
+                @menu.Name
+            </h2>
+            <div class="footer-menu__list" role="menu" aria-labelledby="footer-menu-@menu.Id">
+                @foreach (var menuItem in items)
+                {
+                    @await Html.PartialAsync("_FooterItem.cshtml", menuItem)
+                }
+            </div>
+        </div>
+    }
+</nav>
+<script src="~/js/public.menu.js" asp-location="Footer"></script>
+<script asp-location="Footer">
+    mainMenu.init('.footer-navigation .footer-menu__toggle', 'footer-menu--active');
+</script>

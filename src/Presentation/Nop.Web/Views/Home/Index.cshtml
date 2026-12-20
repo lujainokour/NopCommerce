@@ -1,0 +1,65 @@
+@using Nop.Services.Localization
+@using Nop.Core
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+@{
+    Layout = "_ColumnsOne";
+    var store = await storeContext.GetCurrentStoreAsync();
+    NopHtml.AddTitleParts(store.HomepageTitle);
+    NopHtml.AddMetaDescriptionParts(store.HomepageDescription);
+    NopHtml.AppendPageCssClassParts("html-home-page");
+}
+<div class="page home-page sanad-home">
+  <div class="page-body">
+    <section class="okaz-vhero" aria-labelledby="okaz-vhero-title">
+      <video class="okaz-vhero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="@Url.Content("~/media/homepage-video.mp4")" type="video/mp4" /></video>
+      <div class="okaz-vhero-shade" aria-hidden="true"></div>
+      <div class="okaz-vhero-inner">
+        <div class="okaz-vhero-copy">
+          <span class="sanad-kicker">OKAZ &middot; WALK WITH CHARACTER</span>
+          <h1 id="okaz-vhero-title">Every step<br />matters.</h1>
+          <div class="okaz-vhero-actions"><a class="sanad-primary" href="#collections">Shop the collection</a><a class="okaz-vhero-ghost" href="/okaz-signature">Design your cane</a></div>
+          <div class="okaz-vhero-note"><span></span>Free delivery on orders over 75 JOD</div>
+        </div>
+      </div>
+      <button type="button" class="okaz-vhero-toggle" aria-label="Pause background video" aria-pressed="false">II</button>
+    </section>
+    <div class="okaz-screen">
+    <section class="sanad-benefits" aria-label="Shopping benefits"><div><strong>Thoughtful design</strong><span>Everyday comfort and style</span></div><div><strong>Four curated collections</strong><span>60 distinctive models</span></div><div><strong>Shop with confidence</strong><span>Simple checkout and delivery</span></div></section>
+    <section id="collections" class="sanad-section"><div class="sanad-section-heading"><div><p class="sanad-kicker">THE COLLECTION</p><h2>Find your kind of support.</h2></div><p>Explore our four cane collections, each shaped around a different everyday preference.</p></div>
+      @await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))
+    </section>
+    </div>
+    <div class="okaz-screen">
+    <section class="okaz-studio-promo" aria-labelledby="okaz-studio-heading">
+      <div class="okaz-studio-copy">
+        <p class="sanad-kicker">OKAZ SIGNATURE</p>
+        <h2 id="okaz-studio-heading">Make it yours.</h2>
+        <p>Choose your material, color and texture. See your custom cane and its price update as you explore nine beautiful finishes.</p>
+        <a class="sanad-primary" href="/okaz-signature">Design your cane <span aria-hidden="true">&rarr;</span></a>
+        <span class="okaz-from">From 29.90 JOD</span>
+      </div>
+      <div class="okaz-material-preview">
+        <a href="/okaz-signature"><img src="/media/sanad/okaz-01.jpg" alt="Honey oak grain cane" /><strong>Solid oak</strong><span>Natural woodgrain</span></a>
+        <a href="/okaz-signature"><img src="/media/sanad/okaz-04.jpg" alt="Brushed silver aluminum cane" /><strong>Light aluminum</strong><span>Brushed metal</span></a>
+        <a href="/okaz-signature"><img src="/media/sanad/okaz-07.jpg" alt="Graphite woven carbon fiber cane" /><strong>Carbon fiber</strong><span>Exposed woven twill</span></a>
+      </div>
+    </section>
+    </div>
+    <div class="okaz-screen">
+    <section class="sanad-assistant" id="assistant"><div><p class="sanad-kicker">PERSONALIZED SHOPPING</p><h2>Meet your OKAZ assistant.</h2><p>Tell us what you prefer. Our recommendation model matches your words and budget with available products.</p><p class="sanad-small">Product matching only. For mobility or fit advice, talk to a qualified professional.</p></div><div class="sanad-assistant-form"><label for="sanad-query">What are you looking for?</label><textarea id="sanad-query" maxlength="240" rows="3" placeholder="e.g. A lightweight cane that folds for travel" aria-describedby="sanad-hint"></textarea><span id="sanad-hint">Try wood, adjustable height, four-foot base, or folding travel.</span><label for="sanad-budget">Maximum budget (JOD, optional)</label><input id="sanad-budget" type="number" min="1" max="1000" placeholder="35" /><button id="sanad-find" class="sanad-primary" type="button">Find matching canes</button><div id="sanad-results" role="status" aria-live="polite"></div></div></section>
+    </div>
+    <div class="okaz-screen">
+    <section class="sanad-section"><div class="sanad-section-heading"><div><p class="sanad-kicker">CUSTOMER FAVORITES</p><h2>Explore our featured models.</h2></div><p>Distinct details for every walk.</p></div>@await Component.InvokeAsync(typeof(HomepageProductsViewComponent))</section>
+    </div>
+    <div class="okaz-screen okaz-screen-last">
+    <section class="sanad-offer"><div><p class="sanad-kicker">A WELCOME GIFT</p><h2>Take 10% off your next shop.</h2><p>Use the voucher <strong>OKAZ10</strong> in your cart.</p></div><a class="sanad-primary" href="#collections">Explore the collection</a></section>
+    </div>
+  </div>
+</div>
+<script asp-location="Footer">
+(function(){const button=document.getElementById('sanad-find'),result=document.getElementById('sanad-results');if(!button)return;button.addEventListener('click',async()=>{const q=document.getElementById('sanad-query').value,b=document.getElementById('sanad-budget').value;result.textContent='Finding your matches…';button.disabled=true;try{const u=new URLSearchParams({q}); if(b)u.set('budget',b);const response=await fetch('/okaz/assistant?'+u);if(!response.ok)throw new Error('Request failed');const data=await response.json();result.replaceChildren();const msg=document.createElement('p');msg.textContent=data.message;result.append(msg);for(const item of data.items){let a=document.createElement('a');a.className='sanad-match';a.href=item.url;let img=document.createElement('img');img.src=item.image;img.alt='';let col=document.createElement('span');let n=document.createElement('strong');n.textContent=item.name;let info=document.createElement('small');info.textContent=item.category+' · '+Number(item.price).toFixed(2)+' JOD';col.append(n,info);a.append(img,col);result.append(a);}}catch(e){result.textContent='Please try again in a moment.';}finally{button.disabled=false;}});})();
+</script>
+<script asp-location="Footer">
+(function(){var b=document.querySelector('.okaz-vhero-toggle'),v=document.querySelector('.okaz-vhero-video');if(!b||!v)return;b.addEventListener('click',function(){var p=v.paused;if(p){v.play();}else{v.pause();}b.textContent=p?'II':'\u25B6';b.setAttribute('aria-pressed',p?'false':'true');b.setAttribute('aria-label',p?'Pause background video':'Play background video');});})();
+</script>

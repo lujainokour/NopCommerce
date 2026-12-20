@@ -1,0 +1,11 @@
+{
+  "Group": "Payment methods",
+  "FriendlyName": "MEPS / PayTabs Jordan (Sandbox)",
+  "SystemName": "Payments.OkazPayTabs",
+  "Version": "5.00.1",
+  "SupportedVersions": ["5.00"],
+  "Author": "OKAZ",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Payments.OkazPayTabs.dll",
+  "Description": "Hosted payment page for an explicitly configured Jordan test profile only."
+}

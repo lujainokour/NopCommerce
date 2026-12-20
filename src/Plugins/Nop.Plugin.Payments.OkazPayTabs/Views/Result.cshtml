@@ -1,0 +1,18 @@
+@model bool
+@{ Layout = "_ColumnsOne"; }
+<div class="page checkout-page" style="max-width:720px;margin:64px auto;padding:34px;border:1px solid #d8e1d8;border-radius:16px;background:#faf9f5;text-align:center">
+    <p style="color:#315a48;font-weight:700">OKAZ · MEPS SANDBOX</p>
+    @if (Model)
+    {
+        <h1>Test payment approved</h1>
+        <p>PayTabs confirmed the test transaction. Your demonstration order has been marked as paid.</p>
+    }
+    else
+    {
+        <h1>Payment not confirmed</h1>
+        <p>Your order is still unpaid. The payment may have been cancelled, declined, or could not be verified. No payment is assumed successful.</p>
+        <p>Refresh this page to check its status again, or contact the store.</p>
+    }
+    <a class="button-1" href="/">Return to OKAZ</a>
+    <a class="button-2" href="/order/history">My orders</a>
+</div>

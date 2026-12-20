@@ -1,0 +1,11 @@
+{
+  "Group": "Payment methods",
+  "FriendlyName": "CliQ via JoPACC (Sandbox)",
+  "SystemName": "Payments.OkazCliq",
+  "Version": "5.00.1",
+  "SupportedVersions": ["5.00"],
+  "Author": "OKAZ",
+  "DisplayOrder": 2,
+  "FileName": "Nop.Plugin.Payments.OkazCliq.dll",
+  "Description": "CliQ payment initiation against the JoPACC sandbox. No real money is moved."
+}
